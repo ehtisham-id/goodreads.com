@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse Art books on Goodreads.">
+    <title>Art Books | Goodreads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-[#faf8f6] font-sans text-[#382110] antialiased">
+    <header class="sticky top-0 z-40 border-b border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto flex h-16 max-w-[1180px] items-center gap-3 px-4 sm:gap-5 sm:px-6">
+        <a href="index.html" aria-label="Goodreads home" class="shrink-0">
+          <img src="http://localhost:3000/uploads/images/brand/goodreads-logo.svg" alt="Goodreads" class="h-7 w-auto sm:h-8">
+        </a>
+        <form role="search" action="search.html" method="get" class="flex min-w-0 flex-1 md:max-w-xl">
+          <label for="site-search" class="sr-only">Search books</label>
+          <input id="site-search" name="q" type="search" placeholder="Search books" class="h-9 w-full min-w-0 rounded-l-md border border-[#c9c2b6] bg-white px-3 text-sm placeholder:text-[#8a8175] focus:border-[#382110] focus:outline-none sm:h-10">
+          <button type="submit" aria-label="Search" class="flex h-9 w-10 shrink-0 items-center justify-center rounded-r-md border border-l-0 border-[#c9c2b6] bg-white hover:bg-[#ebe6dd] sm:h-10">
+            <img src="http://localhost:3000/uploads/images/icons/search.svg" alt="" class="h-4 w-4">
+          </button>
+        </form>
+        <nav class="hidden items-center gap-5 text-sm font-semibold xl:flex" aria-label="Primary">
+          <a href="index.html" class="hover:text-[#00635d]">Home</a>
+          <a href="list.html" class="hover:text-[#00635d]">My Books</a>
+          <a href="genres.html" aria-current="page" class="text-[#00635d]">Browse</a>
+          <a href="tags.html" class="hover:text-[#00635d]">Community</a>
+        </nav>
+        <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 xl:ml-0">
+          <a href="#" aria-label="Notifications" class="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-[#e7e1d6] sm:flex">
+            <img src="http://localhost:3000/uploads/images/icons/notifications.svg" alt="" class="h-5 w-5">
+          </a>
+          <a href="#" aria-label="Friends" class="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-[#e7e1d6] md:flex">
+            <img src="http://localhost:3000/uploads/images/icons/friends.svg" alt="" class="h-5 w-5">
+          </a>
+          <a href="user.html" aria-label="Authors" class="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#382110] text-sm font-bold text-white">A</a>
+          <details class="relative xl:hidden">
+            <summary aria-label="Open menu" class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full hover:bg-[#e7e1d6] [&::-webkit-details-marker]:hidden">
+              <span class="flex w-5 flex-col gap-[5px]">
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+              </span>
+            </summary>
+            <nav class="absolute right-0 top-11 w-56 rounded-lg border border-[#e3ddd2] bg-white p-2 text-sm font-semibold shadow-xl" aria-label="Mobile">
+              <a href="index.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Home</a>
+              <a href="list.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">My Books</a>
+              <a href="genres.html" aria-current="page" class="block rounded bg-[#f4f1ea] px-3 py-2 text-[#00635d]">Browse genres</a>
+              <a href="tags.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Community &amp; tags</a>
+              <a href="about.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">About us</a>
+              <a href="terms.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Terms</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#8a8175]">
+        <a href="index.html" class="hover:underline">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="genres.html" class="hover:underline">Genres</a>
+        <span aria-hidden="true">›</span>
+        <span>Art</span>
+      </nav>
+
+      <section class="rounded-xl bg-[#f4f1ea] px-6 py-10 sm:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#8a6d3b]">Genre</p>
+            <h1 class="mt-2 font-serif text-4xl font-semibold">Art</h1>
+            <p id="genre-description" class="mt-3 max-w-2xl leading-7 text-[#51483f]">Browse published books in this genre.</p>
+          </div>
+          <a href="#" class="rounded-full bg-[#382110] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#53352d]">Follow genre</a>
+        </div>
+      </section>
+
+
+      <section class="mt-8" aria-labelledby="books-heading">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="books-heading" class="font-serif text-2xl font-semibold">Art books</h2>
+          <label class="flex items-center gap-2 text-sm text-[#766e64]">
+            Sort by
+            <select id="books-sort" class="rounded border border-[#c9c2b6] bg-white px-3 py-1.5 text-sm text-[#382110] focus:border-[#382110] focus:outline-none">
+              <option value="most-read">Most read</option>
+              <option value="rating">Highest rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="dynamic-book-grid" data-genre="art" class="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <a href="book.html?slug=moth-smoke" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Moth Smoke by Mohsin Hamid" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Moth Smoke</h3>
+            <p class="text-xs text-[#766e64]">Mohsin Hamid</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.3</span></p>
+          </a>
+          <a href="book.html?slug=exit-west" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Exit West by Mohsin Hamid" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Exit West</h3>
+            <p class="text-xs text-[#766e64]">Mohsin Hamid</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.0</span></p>
+          </a>
+          <a href="book.html?slug=home-fire" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Home Fire by Kamila Shamsie" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Home Fire</h3>
+            <p class="text-xs text-[#766e64]">Kamila Shamsie</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.1</span></p>
+          </a>
+          <a href="book.html?slug=kartography" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Kartography by Kamila Shamsie" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Kartography</h3>
+            <p class="text-xs text-[#766e64]">Kamila Shamsie</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.4</span></p>
+          </a>
+          <a href="book.html?slug=burnt-shadows" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Burnt Shadows by Kamila Shamsie" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Burnt Shadows</h3>
+            <p class="text-xs text-[#766e64]">Kamila Shamsie</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.2</span></p>
+          </a>
+          <a href="book.html?slug=our-lady-of-alice-bhatti" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Our Lady of Alice Bhatti by Mohammed Hanif" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Our Lady of Alice Bhatti</h3>
+            <p class="text-xs text-[#766e64]">Mohammed Hanif</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.0</span></p>
+          </a>
+          <a href="book.html?slug=a-case-of-exploding-mangoes" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="A Case of Exploding Mangoes by Mohammed Hanif" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">A Case of Exploding Mangoes</h3>
+            <p class="text-xs text-[#766e64]">Mohammed Hanif</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.0</span></p>
+          </a>
+          <a href="book.html?slug=ice-candy-man" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Ice-Candy-Man by Bapsi Sidhwa" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">Ice-Candy-Man</h3>
+            <p class="text-xs text-[#766e64]">Bapsi Sidhwa</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.3</span></p>
+          </a>
+          <a href="book.html?slug=the-crow-eaters" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Crow Eaters by Bapsi Sidhwa" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">The Crow Eaters</h3>
+            <p class="text-xs text-[#766e64]">Bapsi Sidhwa</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★<span class="text-[#d8d2c6]">★★</span> <span class="text-[#766e64]">3.9</span></p>
+          </a>
+          <a href="book.html?slug=the-reluctant-fundamentalist" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Reluctant Fundamentalist by Mohsin Hamid" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">The Reluctant Fundamentalist</h3>
+            <p class="text-xs text-[#766e64]">Mohsin Hamid</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★<span class="text-[#d8d2c6]">★★</span> <span class="text-[#766e64]">3.7</span></p>
+          </a>
+          <a href="book.html?slug=the-shadow-of-the-crescent-moon" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Shadow of the Crescent Moon by Fatima Bhutto" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">The Shadow of the Crescent Moon</h3>
+            <p class="text-xs text-[#766e64]">Fatima Bhutto</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.3</span></p>
+          </a>
+          <a href="book.html?slug=the-runaways" class="group">
+            <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Runaways by Fatima Bhutto" class="aspect-[2/3] w-full rounded object-cover shadow-sm ring-1 ring-black/5">
+            <h3 class="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline">The Runaways</h3>
+            <p class="text-xs text-[#766e64]">Fatima Bhutto</p>
+            <p class="mt-1 text-xs text-[#8a6d3b]">★★★★<span class="text-[#d8d2c6]">★</span> <span class="text-[#766e64]">4.2</span></p>
+          </a>
+        </div>
+
+        <nav class="mt-8 flex items-center justify-center gap-1" aria-label="Pagination">
+          <a href="#" aria-label="Previous page" class="rounded border border-[#d8d2c6] px-3 py-1.5 text-sm text-[#8a8175] hover:bg-[#f4f1ea]">←</a>
+          <a href="#" aria-current="page" class="rounded bg-[#382110] px-3 py-1.5 text-sm font-semibold text-white">1</a>
+          <a href="#" class="rounded border border-[#d8d2c6] px-3 py-1.5 text-sm hover:bg-[#f4f1ea]">2</a>
+          <a href="#" class="rounded border border-[#d8d2c6] px-3 py-1.5 text-sm hover:bg-[#f4f1ea]">3</a>
+          <span class="px-2 text-sm text-[#8a8175]">…</span>
+          <a href="#" class="rounded border border-[#d8d2c6] px-3 py-1.5 text-sm hover:bg-[#f4f1ea]">128</a>
+          <a href="#" class="rounded border border-[#d8d2c6] px-3 py-1.5 text-sm hover:bg-[#f4f1ea]">Next</a>
+        </nav>
+      </section>
+
+      <section class="mt-10 border-t border-[#e3ddd2] pt-6" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="font-serif text-xl font-semibold">Related genres</h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a href="genres.html" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">Design</a>
+          <a href="genres.html" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">Photography</a>
+          <a href="genres.html" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">History</a>
+          <a href="genres.html" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">Nonfiction</a>
+          <a href="genres.html" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">Poetry</a>
+          <a href="genres.html" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">Music</a>
+        </div>
+        <a href="genres.html" class="mt-4 inline-block text-sm font-semibold text-[#00635d] hover:underline">All genres →</a>
+      </section>
+    </main>
+
+    <footer class="mt-12 border-t border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Company</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="about.html" class="hover:text-[#00635d] hover:underline">About us</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Careers</a></li>
+              <li><a href="terms.html" class="hover:text-[#00635d] hover:underline">Terms</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Privacy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Work with us</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Authors</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Advertise</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">API</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Community</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Discussions</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Quotes</a></li>
+              <li><a href="tags.html" class="hover:text-[#00635d] hover:underline">Tags</a></li>
+              <li><a href="list.html" class="hover:text-[#00635d] hover:underline">Lists</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Get help</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Help</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Contact us</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Choice Awards</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-col gap-2 border-t border-[#ddd6c9] pt-6 text-xs text-[#8a8175] sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Goodreads, Inc.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/site.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+  </body>
+</html>

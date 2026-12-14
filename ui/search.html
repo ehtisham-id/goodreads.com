@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search the published book catalog.">
+    <title>Search books | Goodreads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/site.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-[#faf8f6] font-sans text-[#382110]">
+    <header class="border-b border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+        <a href="/" class="font-serif text-xl font-bold">Goodreads</a>
+        <a href="/admin" class="text-sm font-semibold text-[#00635d] hover:underline">Admin</a>
+      </div>
+    </header>
+    <main class="mx-auto max-w-5xl px-4 py-10">
+      <h1 class="font-serif text-3xl font-semibold">Search books</h1>
+      <form action="search.html" method="get" class="mt-5 flex max-w-xl">
+        <label for="search-query" class="sr-only">Title, author, or tag</label>
+        <input id="search-query" name="q" type="search" class="min-w-0 flex-1 rounded-l-md border border-[#c9c2b6] bg-white px-3 py-2" placeholder="Title, author, or tag">
+        <button class="rounded-r-md bg-[#382110] px-5 py-2 font-semibold text-white hover:bg-[#53352d]">Search</button>
+      </form>
+      <div id="search-results" class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

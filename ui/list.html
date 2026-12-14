@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse and vote on reader-created book lists on Goodreads.">
+    <title>Listopia | Goodreads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-[#faf8f6] font-sans text-[#382110] antialiased">
+    <header class="sticky top-0 z-40 border-b border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto flex h-16 max-w-[1180px] items-center gap-3 px-4 sm:gap-5 sm:px-6">
+        <a href="index.html" aria-label="Goodreads home" class="shrink-0">
+          <img src="http://localhost:3000/uploads/images/brand/goodreads-logo.svg" alt="Goodreads" class="h-7 w-auto sm:h-8">
+        </a>
+        <form role="search" action="search.html" method="get" class="flex min-w-0 flex-1 md:max-w-xl">
+          <label for="site-search" class="sr-only">Search books</label>
+          <input id="site-search" name="q" type="search" placeholder="Search books" class="h-9 w-full min-w-0 rounded-l-md border border-[#c9c2b6] bg-white px-3 text-sm placeholder:text-[#8a8175] focus:border-[#382110] focus:outline-none sm:h-10">
+          <button type="submit" aria-label="Search" class="flex h-9 w-10 shrink-0 items-center justify-center rounded-r-md border border-l-0 border-[#c9c2b6] bg-white hover:bg-[#ebe6dd] sm:h-10">
+            <img src="http://localhost:3000/uploads/images/icons/search.svg" alt="" class="h-4 w-4">
+          </button>
+        </form>
+        <nav class="hidden items-center gap-5 text-sm font-semibold xl:flex" aria-label="Primary">
+          <a href="index.html" class="hover:text-[#00635d]">Home</a>
+          <a href="list.html" aria-current="page" class="text-[#00635d]">My Books</a>
+          <a href="genres.html" class="hover:text-[#00635d]">Browse</a>
+          <a href="tags.html" class="hover:text-[#00635d]">Community</a>
+        </nav>
+        <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 xl:ml-0">
+          <a href="#" aria-label="Notifications" class="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-[#e7e1d6] sm:flex">
+            <img src="http://localhost:3000/uploads/images/icons/notifications.svg" alt="" class="h-5 w-5">
+          </a>
+          <a href="#" aria-label="Friends" class="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-[#e7e1d6] md:flex">
+            <img src="http://localhost:3000/uploads/images/icons/friends.svg" alt="" class="h-5 w-5">
+          </a>
+          <a href="user.html" aria-label="Authors" class="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#382110] text-sm font-bold text-white">A</a>
+          <details class="relative xl:hidden">
+            <summary aria-label="Open menu" class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full hover:bg-[#e7e1d6] [&::-webkit-details-marker]:hidden">
+              <span class="flex w-5 flex-col gap-[5px]">
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+              </span>
+            </summary>
+            <nav class="absolute right-0 top-11 w-56 rounded-lg border border-[#e3ddd2] bg-white p-2 text-sm font-semibold shadow-xl" aria-label="Mobile">
+              <a href="index.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Home</a>
+              <a href="list.html" aria-current="page" class="block rounded bg-[#f4f1ea] px-3 py-2 text-[#00635d]">My Books</a>
+              <a href="genres.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Browse genres</a>
+              <a href="tags.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Community &amp; tags</a>
+              <a href="about.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">About us</a>
+              <a href="terms.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Terms</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#8a8175]">
+        <a href="index.html" class="hover:underline">Home</a>
+        <span aria-hidden="true">›</span>
+        <span>Listopia</span>
+      </nav>
+
+      <section class="rounded-xl bg-[#f4f1ea] px-6 py-10 sm:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#8a6d3b]">Reader-made lists</p>
+            <h1 class="mt-2 font-serif text-4xl font-semibold">Listopia</h1>
+            <p class="mt-3 max-w-2xl leading-7 text-[#51483f]">The best books on every topic, voted on and ranked by readers. Browse featured lists, add your vote, or start a list of your own.</p>
+          </div>
+          <a href="#" class="rounded-full bg-[#382110] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#53352d]">Create a list</a>
+        </div>
+      </section>
+
+      <div id="dynamic-collection" class="mt-6 grid gap-4 md:grid-cols-2" aria-live="polite"></div>
+      <nav class="mt-6 flex gap-2 overflow-x-auto pb-2" aria-label="List categories">
+        <a href="#" class="shrink-0 rounded-full bg-[#382110] px-4 py-2 text-sm font-semibold text-white">Featured</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Fiction</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Historical Fiction</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Mystery</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Romance</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Fantasy</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Science Fiction</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Young Adult</a>
+        <a href="#" class="shrink-0 rounded-full border border-[#d8d2c6] bg-white px-4 py-2 text-sm hover:bg-[#f4f1ea]">Nonfiction</a>
+      </nav>
+
+      <section class="mt-6" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" class="font-serif text-2xl font-semibold">Featured lists</h2>
+
+        <article class="mt-5 rounded-xl border border-[#e3ddd2] bg-white p-5 sm:p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-serif text-xl font-semibold"><a href="#" class="hover:underline">Goodreads Editors’ Picks for 2026 (Jan–May)</a></h3>
+            <p class="text-xs text-[#8a8175]">92 books · 1 voter</p>
+          </div>
+          <p class="mt-1 text-sm text-[#766e64]">Featuring 6 out of 92 books in this list</p>
+          <div class="mt-4 flex gap-4 overflow-x-auto pb-2">
+            <a href="book.html?slug=moth-smoke" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Moth Smoke by Mohsin Hamid" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Moth Smoke</p>
+              <p class="text-[11px] text-[#766e64]">Mohsin Hamid · 4.3</p>
+            </a>
+            <a href="book.html?slug=exit-west" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Exit West by Mohsin Hamid" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Exit West</p>
+              <p class="text-[11px] text-[#766e64]">Mohsin Hamid · 4.0</p>
+            </a>
+            <a href="book.html?slug=home-fire" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Home Fire by Kamila Shamsie" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Home Fire</p>
+              <p class="text-[11px] text-[#766e64]">Kamila Shamsie · 4.1</p>
+            </a>
+            <a href="book.html?slug=kartography" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Kartography by Kamila Shamsie" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Kartography</p>
+              <p class="text-[11px] text-[#766e64]">Kamila Shamsie · 4.4</p>
+            </a>
+            <a href="book.html?slug=burnt-shadows" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Burnt Shadows by Kamila Shamsie" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Burnt Shadows</p>
+              <p class="text-[11px] text-[#766e64]">Kamila Shamsie · 4.2</p>
+            </a>
+            <a href="book.html?slug=the-reluctant-fundamentalist" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Reluctant Fundamentalist by Mohsin Hamid" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">The Reluctant Fundamentalist</p>
+              <p class="text-[11px] text-[#766e64]">Mohsin Hamid · 3.7</p>
+            </a>
+          </div>
+          <a href="#" class="mt-3 inline-block text-sm font-semibold text-[#00635d] hover:underline">More books in this list →</a>
+        </article>
+
+        <article class="mt-4 rounded-xl border border-[#e3ddd2] bg-white p-5 sm:p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-serif text-xl font-semibold"><a href="#" class="hover:underline">Anticipated Literary Fiction 2026</a></h3>
+            <p class="text-xs text-[#8a8175]">353 books · 434 voters</p>
+          </div>
+          <p class="mt-1 text-sm text-[#766e64]">Featuring 6 out of 353 books in this list</p>
+          <div class="mt-4 flex gap-4 overflow-x-auto pb-2">
+            <a href="book.html?slug=our-lady-of-alice-bhatti" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Our Lady of Alice Bhatti by Mohammed Hanif" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Our Lady of Alice Bhatti</p>
+              <p class="text-[11px] text-[#766e64]">Mohammed Hanif · 4.0</p>
+            </a>
+            <a href="book.html?slug=a-case-of-exploding-mangoes" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="A Case of Exploding Mangoes by Mohammed Hanif" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">A Case of Exploding Mangoes</p>
+              <p class="text-[11px] text-[#766e64]">Mohammed Hanif · 4.0</p>
+            </a>
+            <a href="book.html?slug=ice-candy-man" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Ice-Candy-Man by Bapsi Sidhwa" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Ice-Candy-Man</p>
+              <p class="text-[11px] text-[#766e64]">Bapsi Sidhwa · 4.3</p>
+            </a>
+            <a href="book.html?slug=the-crow-eaters" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Crow Eaters by Bapsi Sidhwa" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">The Crow Eaters</p>
+              <p class="text-[11px] text-[#766e64]">Bapsi Sidhwa · 3.9</p>
+            </a>
+            <a href="book.html?slug=the-shadow-of-the-crescent-moon" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Shadow of the Crescent Moon by Fatima Bhutto" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">The Shadow of the Crescent Moon</p>
+              <p class="text-[11px] text-[#766e64]">Fatima Bhutto · 4.3</p>
+            </a>
+            <a href="book.html?slug=the-runaways" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Runaways by Fatima Bhutto" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">The Runaways</p>
+              <p class="text-[11px] text-[#766e64]">Fatima Bhutto · 4.2</p>
+            </a>
+          </div>
+          <a href="#" class="mt-3 inline-block text-sm font-semibold text-[#00635d] hover:underline">More books in this list →</a>
+        </article>
+
+        <article class="mt-4 rounded-xl border border-[#e3ddd2] bg-white p-5 sm:p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-serif text-xl font-semibold"><a href="#" class="hover:underline">Booker Prize Eligible 2026</a></h3>
+            <p class="text-xs text-[#8a8175]">269 books · 282 voters</p>
+          </div>
+          <p class="mt-1 text-sm text-[#766e64]">Featuring 6 out of 269 books in this list</p>
+          <div class="mt-4 flex gap-4 overflow-x-auto pb-2">
+            <a href="book.html?slug=the-golden-legend" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Golden Legend by Nadeem Aslam" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">The Golden Legend</p>
+              <p class="text-[11px] text-[#766e64]">Nadeem Aslam · 4.4</p>
+            </a>
+            <a href="book.html?slug=maps-for-lost-lovers" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Maps for Lost Lovers by Nadeem Aslam" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Maps for Lost Lovers</p>
+              <p class="text-[11px] text-[#766e64]">Nadeem Aslam · 4.3</p>
+            </a>
+            <a href="book.html?slug=trespassing" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Trespassing by Uzma Aslam Khan" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Trespassing</p>
+              <p class="text-[11px] text-[#766e64]">Uzma Aslam Khan · 4.1</p>
+            </a>
+            <a href="book.html?slug=the-geometry-of-god" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="The Geometry of God by Uzma Aslam Khan" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">The Geometry of God</p>
+              <p class="text-[11px] text-[#766e64]">Uzma Aslam Khan · 4.1</p>
+            </a>
+            <a href="book.html?slug=karachi-youre-killing-me" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Karachi, You’re Killing Me! by Saba Imtiaz" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Karachi, You’re Killing Me!</p>
+              <p class="text-[11px] text-[#766e64]">Saba Imtiaz · 4.1</p>
+            </a>
+            <a href="book.html?slug=peer-e-kamil" class="group w-24 shrink-0">
+              <img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Peer-e-Kamil by Umera Ahmed" class="aspect-[2/3] w-full rounded object-cover shadow-sm">
+              <p class="mt-2 line-clamp-2 text-xs font-semibold group-hover:underline">Peer-e-Kamil</p>
+              <p class="text-[11px] text-[#766e64]">Umera Ahmed · 4.3</p>
+            </a>
+          </div>
+          <a href="#" class="mt-3 inline-block text-sm font-semibold text-[#00635d] hover:underline">More books in this list →</a>
+        </article>
+      </section>
+
+      <section class="mt-10" aria-labelledby="popular-heading">
+        <h2 id="popular-heading" class="font-serif text-2xl font-semibold">Popular lists</h2>
+        <ol class="mt-4 divide-y divide-[#e3ddd2] rounded-xl border border-[#e3ddd2] bg-white">
+          <li class="flex items-center gap-4 p-4">
+            <span class="w-6 shrink-0 text-center font-serif text-lg font-semibold text-[#8a8175]">1</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-semibold"><a href="#" class="hover:underline">Best Books Ever</a></h3>
+              <p class="text-xs text-[#8a8175]">80.3k books · 300k voters</p>
+            </div>
+            <a href="#" class="shrink-0 text-sm font-semibold text-[#00635d] hover:underline">Vote</a>
+          </li>
+          <li class="flex items-center gap-4 p-4">
+            <span class="w-6 shrink-0 text-center font-serif text-lg font-semibold text-[#8a8175]">2</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-semibold"><a href="#" class="hover:underline">Books That Everyone Should Read At Least Once</a></h3>
+              <p class="text-xs text-[#8a8175]">33.3k books · 127k voters</p>
+            </div>
+            <a href="#" class="shrink-0 text-sm font-semibold text-[#00635d] hover:underline">Vote</a>
+          </li>
+          <li class="flex items-center gap-4 p-4">
+            <span class="w-6 shrink-0 text-center font-serif text-lg font-semibold text-[#8a8175]">3</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-semibold"><a href="#" class="hover:underline">Best Young Adult Books</a></h3>
+              <p class="text-xs text-[#8a8175]">13k books · 80.7k voters</p>
+            </div>
+            <a href="#" class="shrink-0 text-sm font-semibold text-[#00635d] hover:underline">Vote</a>
+          </li>
+          <li class="flex items-center gap-4 p-4">
+            <span class="w-6 shrink-0 text-center font-serif text-lg font-semibold text-[#8a8175]">4</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-semibold"><a href="#" class="hover:underline">Books That Should Be Made Into Movies</a></h3>
+              <p class="text-xs text-[#8a8175]">32.9k books · 70.5k voters</p>
+            </div>
+            <a href="#" class="shrink-0 text-sm font-semibold text-[#00635d] hover:underline">Vote</a>
+          </li>
+          <li class="flex items-center gap-4 p-4">
+            <span class="w-6 shrink-0 text-center font-serif text-lg font-semibold text-[#8a8175]">5</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-semibold"><a href="#" class="hover:underline">Best Books of the 20th Century</a></h3>
+              <p class="text-xs text-[#8a8175]">7,801 books · 49.9k voters</p>
+            </div>
+            <a href="#" class="shrink-0 text-sm font-semibold text-[#00635d] hover:underline">Vote</a>
+          </li>
+        </ol>
+        <a href="#" class="mt-4 inline-block text-sm font-semibold text-[#00635d] hover:underline">More popular lists →</a>
+      </section>
+
+      <section class="mt-10 rounded-xl bg-[#f4f2e9] p-6 text-center sm:p-8">
+        <h2 class="font-serif text-2xl font-semibold">Have a list in mind?</h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-[#51483f]">Create a list, add the books you love, and let other readers vote on the order.</p>
+        <a href="#" class="mt-4 inline-flex rounded-full bg-[#382110] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#53352d]">Start a list</a>
+      </section>
+    </main>
+
+    <footer class="mt-12 border-t border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Company</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="about.html" class="hover:text-[#00635d] hover:underline">About us</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Careers</a></li>
+              <li><a href="terms.html" class="hover:text-[#00635d] hover:underline">Terms</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Privacy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Work with us</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Authors</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Advertise</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">API</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Community</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Discussions</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Quotes</a></li>
+              <li><a href="tags.html" class="hover:text-[#00635d] hover:underline">Tags</a></li>
+              <li><a href="list.html" class="hover:text-[#00635d] hover:underline">Lists</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Get help</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Help</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Contact us</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Choice Awards</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-col gap-2 border-t border-[#ddd6c9] pt-6 text-xs text-[#8a8175] sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Goodreads, Inc.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/site.js" defer></script>
+    <script src="js/collection.js" defer></script>
+  </body>
+</html>

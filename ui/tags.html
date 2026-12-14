@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse popular book tags on Goodreads.">
+    <title>Tags | Goodreads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-[#faf8f6] font-sans text-[#382110] antialiased">
+    <header class="sticky top-0 z-40 border-b border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto flex h-16 max-w-[1180px] items-center gap-3 px-4 sm:gap-5 sm:px-6">
+        <a href="index.html" aria-label="Goodreads home" class="shrink-0">
+          <img src="http://localhost:3000/uploads/images/brand/goodreads-logo.svg" alt="Goodreads" class="h-7 w-auto sm:h-8">
+        </a>
+        <form role="search" action="search.html" method="get" class="flex min-w-0 flex-1 md:max-w-xl">
+          <label for="site-search" class="sr-only">Search books</label>
+          <input id="site-search" name="q" type="search" placeholder="Search books" class="h-9 w-full min-w-0 rounded-l-md border border-[#c9c2b6] bg-white px-3 text-sm placeholder:text-[#8a8175] focus:border-[#382110] focus:outline-none sm:h-10">
+          <button type="submit" aria-label="Search" class="flex h-9 w-10 shrink-0 items-center justify-center rounded-r-md border border-l-0 border-[#c9c2b6] bg-white hover:bg-[#ebe6dd] sm:h-10">
+            <img src="http://localhost:3000/uploads/images/icons/search.svg" alt="" class="h-4 w-4">
+          </button>
+        </form>
+        <nav class="hidden items-center gap-5 text-sm font-semibold xl:flex" aria-label="Primary">
+          <a href="index.html" class="hover:text-[#00635d]">Home</a>
+          <a href="list.html" class="hover:text-[#00635d]">My Books</a>
+          <a href="genres.html" class="hover:text-[#00635d]">Browse</a>
+          <a href="tags.html" aria-current="page" class="text-[#00635d]">Community</a>
+        </nav>
+        <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 xl:ml-0">
+          <a href="#" aria-label="Notifications" class="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-[#e7e1d6] sm:flex">
+            <img src="http://localhost:3000/uploads/images/icons/notifications.svg" alt="" class="h-5 w-5">
+          </a>
+          <a href="#" aria-label="Friends" class="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-[#e7e1d6] md:flex">
+            <img src="http://localhost:3000/uploads/images/icons/friends.svg" alt="" class="h-5 w-5">
+          </a>
+          <a href="user.html" aria-label="Authors" class="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#382110] text-sm font-bold text-white">A</a>
+          <details class="relative xl:hidden">
+            <summary aria-label="Open menu" class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full hover:bg-[#e7e1d6] [&::-webkit-details-marker]:hidden">
+              <span class="flex w-5 flex-col gap-[5px]">
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+                <span class="h-0.5 w-full rounded bg-[#382110]"></span>
+              </span>
+            </summary>
+            <nav class="absolute right-0 top-11 w-56 rounded-lg border border-[#e3ddd2] bg-white p-2 text-sm font-semibold shadow-xl" aria-label="Mobile">
+              <a href="index.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Home</a>
+              <a href="list.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">My Books</a>
+              <a href="genres.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Browse genres</a>
+              <a href="tags.html" aria-current="page" class="block rounded bg-[#f4f1ea] px-3 py-2 text-[#00635d]">Community &amp; tags</a>
+              <a href="about.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">About us</a>
+              <a href="terms.html" class="block rounded px-3 py-2 hover:bg-[#f4f1ea]">Terms</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs text-[#8a8175]">
+        <a href="index.html" class="hover:underline">Home</a>
+        <span aria-hidden="true">›</span>
+        <span>Tags</span>
+      </nav>
+
+      <section class="rounded-xl bg-[#f4f1ea] px-6 py-10 sm:px-10">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#8a6d3b]">Community</p>
+        <h1 class="mt-2 font-serif text-4xl font-semibold">Browse tags</h1>
+        <p class="mt-3 max-w-2xl leading-7 text-[#51483f]">Tags are the small labels readers add to books. They capture mood, theme, and everything in between — and they are one of the fastest ways to find your next read.</p>
+        <form action="#" role="search" class="mt-5 flex max-w-md">
+          <label for="tag-search" class="sr-only">Find a tag</label>
+          <input id="tag-search" type="search" placeholder="Find a tag" class="h-10 min-w-0 flex-1 rounded-l border border-[#c9c2b6] bg-white px-3 text-sm focus:border-[#382110] focus:outline-none">
+          <button type="submit" class="h-10 rounded-r border border-l-0 border-[#c9c2b6] bg-white px-4 text-sm font-semibold hover:bg-[#ebe6dd]">Search</button>
+        </form>
+      </section>
+
+      <section class="mt-8" aria-labelledby="popular-heading">
+        <h2 id="popular-heading" class="font-serif text-2xl font-semibold">Popular tags</h2>
+        <div id="dynamic-collection" class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
+          <a href="#" class="rounded-full bg-[#382110] px-4 py-2 text-base font-semibold text-white hover:bg-[#53352d]">fiction <span class="text-xs font-normal text-[#d8c9b5]">12,480</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-lg font-medium hover:bg-[#e9e3d8]">fantasy <span class="text-xs font-normal text-[#766e64]">9,312</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">romance <span class="text-xs font-normal text-[#766e64]">8,904</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-base hover:bg-[#e9e3d8]">young-adult <span class="text-xs font-normal text-[#766e64]">7,660</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">mystery <span class="text-xs font-normal text-[#766e64]">7,120</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-lg font-medium hover:bg-[#e9e3d8]">thriller <span class="text-xs font-normal text-[#766e64]">6,384</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">historical-fiction <span class="text-xs font-normal text-[#766e64]">5,918</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-base hover:bg-[#e9e3d8]">science-fiction <span class="text-xs font-normal text-[#766e64]">5,442</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">nonfiction <span class="text-xs font-normal text-[#766e64]">4,980</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-base hover:bg-[#e9e3d8]">classics <span class="text-xs font-normal text-[#766e64]">4,612</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">horror <span class="text-xs font-normal text-[#766e64]">4,208</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">poetry <span class="text-xs font-normal text-[#766e64]">3,741</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">book-club <span class="text-xs font-normal text-[#766e64]">3,402</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">sci-fi <span class="text-xs font-normal text-[#766e64]">3,118</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">memoir <span class="text-xs font-normal text-[#766e64]">2,874</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">lgbtq <span class="text-xs font-normal text-[#766e64]">2,690</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">dystopia <span class="text-xs font-normal text-[#766e64]">2,455</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">magic <span class="text-xs font-normal text-[#766e64]">2,201</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">coming-of-age <span class="text-xs font-normal text-[#766e64]">1,987</span></a>
+          <a href="#" class="rounded-full bg-[#f4f1ea] px-4 py-2 text-sm hover:bg-[#e9e3d8]">short-stories <span class="text-xs font-normal text-[#766e64]">1,764</span></a>
+        </div>
+      </section>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <section aria-labelledby="browse-heading">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="browse-heading" class="font-serif text-2xl font-semibold">Browse by letter</h2>
+            <label class="flex items-center gap-2 text-sm text-[#766e64]">
+              Sort by
+              <select class="rounded border border-[#c9c2b6] bg-white px-3 py-1.5 text-sm text-[#382110] focus:border-[#382110] focus:outline-none">
+                <option>Most popular</option>
+                <option>A to Z</option>
+                <option>Newest</option>
+              </select>
+            </label>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 md:grid-cols-9">
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">A</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">B</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">C</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">D</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">E</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">F</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">G</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">H</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">I</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">J</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">K</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">L</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">M</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">N</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">O</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">P</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">Q</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">R</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">S</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">T</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">U</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">V</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">W</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">X</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">Y</a>
+            <a href="#" class="rounded border border-[#e3ddd2] bg-white py-3 text-center text-sm font-semibold hover:bg-[#f4f1ea]">Z</a>
+          </div>
+
+          <h2 class="mt-8 font-serif text-2xl font-semibold">Recently added tags</h2>
+          <ul class="mt-3 divide-y divide-[#e3ddd2] rounded-xl border border-[#e3ddd2] bg-white">
+            <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <a href="#" class="font-medium text-[#00635d] hover:underline">#quiet-fiction</a>
+              <span class="text-xs text-[#8a8175]">128 books</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <a href="#" class="font-medium text-[#00635d] hover:underline">#translated</a>
+              <span class="text-xs text-[#8a8175]">96 books</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <a href="#" class="font-medium text-[#00635d] hover:underline">#slow-burn</a>
+              <span class="text-xs text-[#8a8175]">84 books</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <a href="#" class="font-medium text-[#00635d] hover:underline">#campus-novel</a>
+              <span class="text-xs text-[#8a8175]">63 books</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <a href="#" class="font-medium text-[#00635d] hover:underline">#domestic-fiction</a>
+              <span class="text-xs text-[#8a8175]">47 books</span>
+            </li>
+          </ul>
+        </section>
+
+        <aside class="space-y-4">
+          <div class="rounded-lg bg-[#f4f2e9] p-5">
+            <h2 class="font-serif text-lg font-semibold">Books tagged <em>fiction</em></h2>
+            <div class="mt-3 grid grid-cols-3 gap-3">
+              <a href="book.html?slug=moth-smoke"><img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Moth Smoke" class="aspect-[2/3] w-full rounded object-cover shadow-sm"></a>
+              <a href="book.html?slug=kartography"><img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Kartography" class="aspect-[2/3] w-full rounded object-cover shadow-sm"></a>
+              <a href="book.html?slug=exit-west"><img src="http://localhost:3000/uploads/images/covers/book-placeholder.svg" alt="Exit West" class="aspect-[2/3] w-full rounded object-cover shadow-sm"></a>
+            </div>
+            <a href="#" class="mt-3 inline-block text-sm font-semibold text-[#00635d] hover:underline">See all fiction books →</a>
+          </div>
+          <div class="rounded-lg border border-[#e3ddd2] bg-white p-5">
+            <h2 class="font-serif text-lg font-semibold">Add a tag</h2>
+            <p class="mt-2 text-sm leading-6 text-[#51483f]">Tags are added by readers. Open any book page and choose “Add tags” to help the next reader find it.</p>
+            <a href="#" class="mt-3 inline-block text-sm font-semibold text-[#00635d] hover:underline">Open a book page →</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="mt-12 border-t border-[#e3ddd2] bg-[#f4f1ea]">
+      <div class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Company</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="about.html" class="hover:text-[#00635d] hover:underline">About us</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Careers</a></li>
+              <li><a href="terms.html" class="hover:text-[#00635d] hover:underline">Terms</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Privacy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Work with us</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Authors</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Advertise</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">API</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Community</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Discussions</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Quotes</a></li>
+              <li><a href="tags.html" class="hover:text-[#00635d] hover:underline">Tags</a></li>
+              <li><a href="list.html" class="hover:text-[#00635d] hover:underline">Lists</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#8a8175]">Get help</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Help</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Contact us</a></li>
+              <li><a href="#" class="hover:text-[#00635d] hover:underline">Choice Awards</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-col gap-2 border-t border-[#ddd6c9] pt-6 text-xs text-[#8a8175] sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Goodreads, Inc.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/site.js" defer></script>
+    <script src="js/collection.js" defer></script>
+  </body>
+</html>
